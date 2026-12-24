@@ -1,0 +1,14 @@
+{
+  "schema": "presencis-metered-receipt-v1",
+  "mandate_id": "example-mandate",
+  "principal_id_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "currency": "GBP",
+  "cap_minor_units": 1000,
+  "reserved_minor_units": 0,
+  "settled_minor_units": 125,
+  "dvp_state": "settled",
+  "non_custodial": true,
+  "observed_at": "2026-12-24T12:00:00Z",
+  "chain_prev_sha256": null,
+  "receipt_sha256": "6c55314847700964e9e2398205b7be4562afa3ac88f211730c4aeb74ed2c2ae1"
+}

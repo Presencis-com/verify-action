@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://presencis.dev/schemas/bom-composition.schema.json",
+  "title": "BOM-COMPOSITION",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "presencis-bom-composition-v1"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "merkle_root_sha256": {
+      "description": "RFC 6962 Merkle root with SHA-256(0x00 || leaf_bytes) leaves and SHA-256(0x01 || left || right) interior nodes.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "binary_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "weights_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "specialization_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "corpus_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "proof_bundle_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "binary_sha256"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time",
+      "maxLength": 64
+    },
+    "honesty_boundary": {
+      "const": "Packaging-time identity and integrity only. Runtime safety requires separate evidence.",
+      "maxLength": 1024
+    },
+    "signatures": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ed25519": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{128}$",
+          "maxLength": 128
+        },
+        "ml_dsa_65": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{6618}$",
+          "maxLength": 6618
+        }
+      },
+      "required": [
+        "ed25519",
+        "ml_dsa_65"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "subject",
+    "merkle_root_sha256",
+    "components",
+    "observed_at",
+    "honesty_boundary"
+  ]
+}

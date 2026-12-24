@@ -1,0 +1,27 @@
+{
+  "schema": "presencis-lip-compute-v1",
+  "subject": "illustrative-run",
+  "observed_at": "2026-12-24T12:00:00Z",
+  "metering_class": "hardware_attested",
+  "energy_telemetry": {
+    "sensor_source": "rapl",
+    "before_uj": 1200,
+    "after_uj": 1500,
+    "delta_uj": 300,
+    "uncertainty_uj": 10
+  },
+  "memory_accounting": {
+    "baseline_bytes": 4096,
+    "executed_bytes": 2048,
+    "transfer_ratio": 0.5,
+    "dense_fallback_count": 0
+  },
+  "parity_attestation": {
+    "mode": "deterministic_bounded",
+    "delta_cert": 0.001,
+    "top2_margin": 0.01
+  },
+  "regulatory_bindings": {
+    "eu_ai_act_annex": "IV"
+  }
+}

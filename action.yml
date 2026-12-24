@@ -1,0 +1,66 @@
+name: Presencis Verify
+description: Check a BOM, receipt, or signed TFPAK001 pack offline.
+branding:
+  icon: shield
+  color: blue
+inputs:
+  path:
+    description: Input file inside the checked-out workspace.
+    required: true
+  mode:
+    description: Select auto, bom, or tfpak.
+    default: 'auto'
+  pins:
+    description: Workspace JSON file containing trusted publisher public keys for TFPAK001.
+    required: false
+  require-human-crafted:
+    description: Require signed human-declared custody for a pack.
+    default: 'true'
+  fail-on-warnings:
+    description: Fail the review when a BOM or receipt emits warnings.
+    default: 'false'
+  fail-on-expired:
+    description: Fail when a Living VSBOM expires at or before the review time.
+    default: 'true'
+  as-of:
+    description: RFC 3339 review time. Defaults to the current UTC time.
+    required: false
+  skeleton-out:
+    description: New workspace-relative file for a Living VSBOM draft from CycloneDX or SPDX.
+    required: false
+outputs:
+  ok:
+    description: Whether verification and policy checks passed.
+    value: ${{ steps.verify.outputs.ok }}
+  format:
+    description: Detected document or pack format.
+    value: ${{ steps.verify.outputs.format }}
+  errors-count:
+    description: Number of reported errors.
+    value: ${{ steps.verify.outputs.errors-count }}
+  warnings-count:
+    description: Number of reported warnings.
+    value: ${{ steps.verify.outputs.warnings-count }}
+  summary-json:
+    description: Machine-readable findings and policy result.
+    value: ${{ steps.verify.outputs.summary-json }}
+  skeleton-path:
+    description: Workspace-relative draft path, empty when no draft was written.
+    value: ${{ steps.verify.outputs.skeleton-path }}
+runs:
+  using: composite
+  steps:
+    - id: verify
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_PINS: ${{ inputs.pins }}
+        INPUT_REQUIRE_HUMAN_CRAFTED: ${{ inputs.require-human-crafted }}
+        INPUT_FAIL_ON_WARNINGS: ${{ inputs.fail-on-warnings }}
+        INPUT_FAIL_ON_EXPIRED: ${{ inputs.fail-on-expired }}
+        INPUT_AS_OF: ${{ inputs.as-of }}
+        INPUT_SKELETON_OUT: ${{ inputs.skeleton-out }}
+      run: |
+        node -e 'if (Number(process.versions.node.split(".")[0]) < 22) { console.error("Node 22 or newer is required."); process.exit(2); }'
+        node "$GITHUB_ACTION_PATH/src/action.mjs"

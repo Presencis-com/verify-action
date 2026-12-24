@@ -1,0 +1,53 @@
+{
+  "schema": "presencis-living-vsbom-v1",
+  "subject": "example-release",
+  "sequence": 0,
+  "parent_vsbom_sha256": null,
+  "observed_at": "2026-12-24T12:00:00Z",
+  "expires_at": "2026-12-25T12:00:00Z",
+  "composition": {
+    "merkle_root_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "honesty_boundary": "Packaging-time identity and integrity only. Runtime safety requires separate evidence."
+  },
+  "negative_space": {
+    "total_components": 4,
+    "observed_components": 1,
+    "unobserved_components": 3,
+    "coverage_denominator": 4,
+    "unmeasured_surfaces": [
+      "Runtime execution",
+      "Downstream dependencies"
+    ]
+  },
+  "proof_slots": {
+    "lip.behaviour": {
+      "state": "judged",
+      "evidence_id": "example-report-1",
+      "scope": "Illustrative binary",
+      "method": "Example tolerance threshold comparison",
+      "limitations": "Synthetic example only."
+    },
+    "lip.compute": {
+      "state": "untested"
+    },
+    "cbom.pqc_residency": {
+      "state": "cannot-tell",
+      "limitations": "No egress observation supplied."
+    },
+    "privacy.federation": {
+      "state": "untested"
+    },
+    "causal.integrity": {
+      "state": "untested"
+    },
+    "runtime.shadow_heal": {
+      "state": "untested"
+    },
+    "regulatory.clinical": {
+      "state": "untested"
+    },
+    "actuarial.bond": {
+      "state": "untested"
+    }
+  }
+}

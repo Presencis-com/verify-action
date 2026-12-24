@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://presencis.dev/schemas/lip-compute.schema.json",
+  "title": "LIP-COMPUTE",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "presencis-lip-compute-v1"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "observed_at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time",
+      "maxLength": 64
+    },
+    "metering_class": {
+      "enum": [
+        "hardware_attested",
+        "unmetered_estimate"
+      ]
+    },
+    "energy_telemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sensor_source": {
+          "enum": [
+            "nvml",
+            "rapl",
+            "hwmon",
+            "none"
+          ]
+        },
+        "before_uj": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "after_uj": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "delta_uj": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "uncertainty_uj": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "device_uuid_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "sensor_source",
+        "before_uj",
+        "after_uj",
+        "delta_uj",
+        "uncertainty_uj"
+      ]
+    },
+    "memory_accounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baseline_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "executed_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "transfer_ratio": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dense_fallback_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "baseline_bytes",
+        "executed_bytes",
+        "transfer_ratio",
+        "dense_fallback_count"
+      ]
+    },
+    "parity_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "deterministic_bounded",
+            "empirical_heuristic",
+            "untested"
+          ]
+        },
+        "delta_cert": {
+          "type": "number",
+          "minimum": 0
+        },
+        "top2_margin": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "regulatory_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eu_ai_act_annex": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "iso_21031_sci_ai": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "csrd_period": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "signatures": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ed25519": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{128}$",
+          "maxLength": 128
+        },
+        "ml_dsa_65": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{6618}$",
+          "maxLength": 6618
+        }
+      },
+      "required": [
+        "ed25519",
+        "ml_dsa_65"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "subject",
+    "observed_at",
+    "metering_class",
+    "energy_telemetry",
+    "memory_accounting",
+    "parity_attestation",
+    "regulatory_bindings"
+  ],
+  "if": {
+    "properties": {
+      "metering_class": {
+        "const": "hardware_attested"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "energy_telemetry": {
+        "properties": {
+          "sensor_source": {
+            "enum": [
+              "nvml",
+              "rapl",
+              "hwmon"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@presencis/verify-action",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/action.test.mjs" }
+}
