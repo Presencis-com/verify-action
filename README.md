@@ -51,7 +51,7 @@ The CLI prints a JSON report. The pack and keys under `test/fixtures` form a pub
 
 ## Related Canonical References
 
-- **Hosted Verification APIs (`30` live dual-signed endpoints):** https://presencis.dev/apis/
+- **Hosted Verification APIs (`35` live dual-signed endpoints · `68` commercial families):** https://presencis.dev/apis/
 - **MCP Server & Headless CLI (`@presencis/mcp`):** https://www.npmjs.com/package/@presencis/mcp
 - **Open Verification Schemas Dataset (Hugging Face, SchemaStore `#7009`):** https://huggingface.co/datasets/presencis/open-verification-schemas
 - **Formal Verification, PQC & AI Assurance Commissions:** https://presencis.dev/commissions/formal-verification/
