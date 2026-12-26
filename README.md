@@ -49,4 +49,11 @@ The CLI prints a JSON report. The pack and keys under `test/fixtures` form a pub
 - **CycloneDX 1.4–1.6 and SPDX 2.2–2.3** get a CRA B1–B4 Reality Check covering component identity and strong checksums, package URLs, supplier details, dependency declarations, cryptographic inventory and freshness. Each finding describes evidence in the document. Legal conformity and runtime behavior require separate evidence. The draft records gaps and sets expiry to the review instant. Its RFC 6962 single-leaf root is SHA-256 over a zero byte followed by the exact input bytes, including whitespace and any UTF-8 byte-order mark.
 - **TFPAK001** uses the bundled verifier from `@presencis/verify@0.1.0`. It checks the 128,499-byte WASM module against SHA-256 `523cf4ee412363ed66595c11b78b08836f58504d069dc6fd1eeb9d21e1314d71` before loading it. Pack limit is 67,179,885 bytes. The report includes separate verdicts for signatures, integrity, publisher trust, custody, and policy. [Verifier](https://presencis.dev/verify/) · [npm package](https://www.npmjs.com/package/@presencis/verify) · Software DOI: [`10.5281/zenodo.25585459`](https://doi.org/10.5281/zenodo.25585459)
 
+## Related Canonical References
+
+- **Hosted Verification APIs (`30` live dual-signed endpoints):** https://presencis.dev/apis/
+- **MCP Server & Headless CLI (`@presencis/mcp`):** https://www.npmjs.com/package/@presencis/mcp
+- **Open Verification Schemas Dataset (Hugging Face, SchemaStore `#7009`):** https://huggingface.co/datasets/presencis/open-verification-schemas
+- **Formal Verification, PQC & AI Assurance Commissions:** https://presencis.dev/commissions/formal-verification/
+
 Licensed under [Apache-2.0](LICENSE).
