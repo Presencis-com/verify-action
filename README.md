@@ -51,8 +51,10 @@ The CLI prints a JSON report. The pack and keys under `test/fixtures` form a pub
 
 ## Related Canonical References
 
-- **Hosted Verification APIs (`35` live dual-signed endpoints · `68` commercial families):** https://presencis.dev/apis/
+- **Presencis Global Capability Platform (1 API · 1 MCP · 1 KEY, Ed25519 + ML-DSA-65 receipts):** https://presencis.dev/apis/
+- **Offline Proof Passport (in-browser Ed25519 + ML-DSA-65 verifier):** https://verify.presencis.dev/
 - **MCP Server & Headless CLI (`@presencis/mcp`):** https://www.npmjs.com/package/@presencis/mcp
+- **Interactive X-Ray Labs & Open Benchmarks (Hugging Face):** [Model X-Ray](https://huggingface.co/spaces/presencis/model-xray) · [Trojan Text X-Ray](https://huggingface.co/spaces/presencis/trojan-text-xray) · [Deterministic vs. Probabilistic Guardrails](https://huggingface.co/spaces/presencis/deterministic-vs-probabilistic-guardrails) ([dataset](https://huggingface.co/datasets/presencis/guardrail-benchmark-v1)) · [PQC Countdown X-Ray](https://huggingface.co/spaces/presencis/pqc-countdown-xray)
 - **Open Verification Schemas Dataset (Hugging Face, SchemaStore `#7009`):** https://huggingface.co/datasets/presencis/open-verification-schemas
 - **Formal Verification, PQC & AI Assurance Commissions:** https://presencis.dev/commissions/formal-verification/
 
